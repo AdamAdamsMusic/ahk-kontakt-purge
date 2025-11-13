@@ -1,5 +1,5 @@
 ; KONTAKT PURGE Shortcut
-; v1.01
+; v1.02
 ; by Adam Adams (adam@adam-adams.com)
 
 #NoEnv
@@ -7,13 +7,15 @@
 SendMode Input
 SetWorkingDir %A_ScriptDir%
 SetTitleMatchMode, 2
+SetMouseDelay, 0
+SetDefaultMouseSpeed, 1
 
 #IfWinActive ahk_class SteinbergWindowClass ; We are matching Kontakt WITHIN Cubase
     +w:: ; Shift + W
         CoordMode, Mouse, Client ; Use active window as a point of reference for mouse clicks
         WinGetPos, Xpos, Ypos, Width, Height ; Use the ActiveWindow (the script only works in Kontakt within Cubase anyway, so your active window will be that Kontakt instance.)
-        PixelGetColor, kontakt1, Width-34, 50 ; must be C6C6C6
-        PixelGetColor, kontakt2, Width-40, 50 ; must be 393939
+        PixelGetColor, kontakt1, Width-34, 50 ; Probing selected window to check if it's the KONTAKT instance
+        PixelGetColor, kontakt2, Width-40, 50
         if (kontakt1 = 0x605D5B AND kontakt2 = 0x2B2825) {
             PixelGetColor, master, Width-40, 110 ; check if the master controls are present
             MasterOffset := 0 ; set a variable for offset
@@ -31,8 +33,8 @@ SetTitleMatchMode, 2
     ^+w:: ; Ctrl + Shift + W
         CoordMode, Mouse, Client ; Use active window as a point of reference for mouse clicks
         WinGetPos, Xpos, Ypos, Width, Height ; Use the ActiveWindow (the script only works in Kontakt within Cubase anyway, so your active window will be that Kontakt instance.)
-        PixelGetColor, kontakt1, Width-34, 50 ; must be C6C6C6
-        PixelGetColor, kontakt2, Width-40, 50 ; must be 393939
+        PixelGetColor, kontakt1, Width-34, 50 ; Probing selected window to check if it's the KONTAKT instance
+        PixelGetColor, kontakt2, Width-40, 50
         if (kontakt1 = 0x605D5B AND kontakt2 = 0x2B2825) {
             MouseGetPos, StartX, StartY ; Save starting mouse mosition, so it can come back to it later
             MouseMove, Width-330, 50 ; Kontakt Menu
